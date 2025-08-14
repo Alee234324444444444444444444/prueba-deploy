@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chévere — Mini Landing</title>
+  <meta name="theme-color" content="#6b63ff" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__content">
+      <a class="brand" href="#">
+        <span class="logo" aria-hidden="true">✦</span>
+        <span>Chévere</span>
+      </a>
+      <div class="nav__actions">
+        <button id="themeBtn" class="btn btn--ghost" aria-label="Cambiar tema">🌓</button>
+        <a class="btn btn--primary" href="#contacto">Empezar</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1>Una landing <span class="grad">bonita</span> y <span class="grad">ligera</span>.</h1>
+          <p>Base en HTML + CSS + JS vanilla. Animaciones suaves, responsive y modo oscuro listo.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#features">Ver features</a>
+            <a class="btn btn--ghost" href="#contacto">Contacto</a>
+          </div>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="blob"></div>
+          <div class="card-ghost">
+            <div class="line w60"></div>
+            <div class="line w90"></div>
+            <div class="line w75"></div>
+            <div class="pill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section__title">Características</h2>
+        <div class="grid cards">
+          <article class="card">
+            <div class="card__icon">⚡</div>
+            <h3>Rápida</h3>
+            <p>Sin frameworks, sólo lo esencial para cargar al toque.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon">🌗</div>
+            <h3>Modo oscuro</h3>
+            <p>Con un toggle que recuerda tu preferencia.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon">📱</div>
+            <h3>Responsive</h3>
+            <p>Grid fluido y tipografía del sistema.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section alt">
+      <div class="container">
+        <h2 class="section__title">Contacto</h2>
+        <form id="contactForm" class="form">
+          <label>Nombre
+            <input name="nombre" placeholder="Tu nombre" required />
+          </label>
+          <label>Email
+            <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required />
+          </label>
+          <label>Mensaje
+            <textarea name="mensaje" rows="4" placeholder="¿Qué necesitas?" required></textarea>
+          </label>
+          <button class="btn btn--primary" type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <button id="toTop" class="to-top" aria-label="Volver arriba">↑</button>
+
+  <footer class="footer">
+    <div class="container footer__content">
+      <span>© <span id="year"></span> Chévere</span>
+      <a class="muted" href="#features">Volver a features</a>
+    </div>
+  </footer>
+</body>
+</html>
