@@ -5,6 +5,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write  # requerido para pushear a gh-pages
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -12,13 +15,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.AB_SECRET }}  
+          fetch-depth: 0
+          token: ${{ secrets.AB_SECRET }}  # PAT con repo:all (y workflow) si no usas GITHUB_TOKEN
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
-          github_token: ${{ secrets.AB_SECRET }}
-          publish_dir: .
+          github_token: ${{ secrets.AB_SECRET }}  # o ${{ secrets.GITHUB_TOKEN }} si te basta
+          publish_dir: .                          # cámbialo a ./dist, ./build, etc. si aplica
 
       - name: Confirmar estado
-        run: echo "✅ Deploy completado correctamente usando el token ONE - Estado: 200 OK"
+        run: echo "Deploy completado correctamente usando el token ONE - Estado: 200 OK"
